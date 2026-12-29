@@ -127,7 +127,7 @@
                     </td>
                     [#if "<#ACTION#>"=="admin"#]
                     <td>
-                        <a href="?id=<#ID#>&view_mode=<#VIEW_MODE#>&tab=<#TAB#>&remove_id=[#ID#]" onclick="return confirm('Please confirm.');" class="btn btn-default"><i class="glyphicon glyphicon-remove"></i></a>
+                        <a href="?id=<#ID#>&view_mode=<#VIEW_MODE#>&tab=<#TAB#>&remove_id=[#ID#]" onclick="return confirm('<#LANG_ARE_YOU_SURE#>');" class="btn btn-default"><i class="glyphicon glyphicon-remove"></i></a>
                     </td>
                     [#endif#]
                 </tr>
@@ -144,7 +144,7 @@
 <!-- Table 'sonytvs' edit -->
 <form action="?" method="post" enctype="multipart/form-data" name="frmEdit" class="form-horizontal">
     <fieldset>
-        <legend><#LANG_ADD#> Macros</legend>
+        <legend><#LANG_ADD#> <#LANG_SONYTV_MACROS#></legend>
         <!-- TITLE (varchar) -->
         <div class="form-group">
             <label class="col-lg-3 control-label">
@@ -164,9 +164,9 @@
         <div class="form-group">
             <div class="col-lg-offset-3 col-lg-4">
                 [#if ID!=""#]
-                <button type="submit" name="subm" value="Submit" class="btn btn-primary"><#LANG_SUBMIT#></button>
+                <button type="submit" name="subm" value="<#LANG_SUBMIT#>" class="btn btn-primary"><#LANG_SUBMIT#></button>
                 [#else ID#]
-                <button type="submit" name="subm" value="Add" class="btn btn-primary"><#LANG_ADD#></button>
+                <button type="submit" name="subm" value="<#LANG_ADD#>" class="btn btn-primary"><#LANG_ADD#></button>
                 [#endif ID#]
                 <a href="?data_source=<#DATA_SOURCE#>" class="btn btn-default "><#LANG_CANCEL#></a>
                 <input type="hidden" name="id" value="<#ID#>">
@@ -182,12 +182,12 @@
 
 [#if ALL_KEYS#]
 <hr>
-<h2>Keys available</h2>
+<h2><#LANG_SONYTV_KEYS_AVAILABLE#></h2>
 <table>
     [#begin ALL_KEYS#]
     <tr>
         <td><b>[#name#]</b></td>
-        <td><a href="#" class="btn btn-default" onclick="return sendKeyToTv('[#name#]');">Press: [#name#]</a></td>
+        <td><a href="#" class="btn btn-default" onclick="return sendKeyToTv('[#name#]');"><#LANG_SONYTV_PRESS#>: [#name#]</a></td>
     </tr>
 
     [#end ALL_KEYS#]

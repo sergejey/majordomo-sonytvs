@@ -12,6 +12,7 @@
 // https://community.smartthings.com/t/new-sony-bravia-tv-integration-for-2015-2016-alpha/64357/135 -- set active app
 
 //
+include_once(dirname(__FILE__) . '/sonytv_text.inc.php');
 class sonytv extends module {
 /**
 * sonytv
@@ -25,6 +26,14 @@ function sonytv() {
   $this->title="SonyTV";
   $this->module_category="<#LANG_SECTION_DEVICES#>";
   $this->checkInstalled();
+}
+/**
+* Localized module text with English fallback.
+*
+* @access public
+*/
+function t($key, $default = '') {
+  return sonytv_text($key, $default);
 }
 /**
 * saveParams
@@ -307,7 +316,7 @@ function usual(&$out) {
      $ch = curl_init();
      $headers = array();
 
-     DebMes("Command request: ".$command.' value:'.$value,'sony');
+     DebMes(sprintf($this->t('SONYTV_LOG_COMMAND', 'Command request: %s value: %s'), $command, $value), 'sony');
 
      @mkdir(ROOT . 'cached/sony', 0777);
      $device_fname = ROOT . 'cached/sony/sonytv_'.$tv['ID'].'_id.txt';
@@ -499,8 +508,8 @@ function usual(&$out) {
       curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
       $result=curl_exec($ch);
 
-      DebMes("Request: ".$url."\n".$data,'sony');
-      DebMes("Response:\n".$result,'sony');
+      DebMes(sprintf($this->t('SONYTV_LOG_REQUEST', "Request: %s\n%s"), $url, $data), 'sony');
+      DebMes(sprintf($this->t('SONYTV_LOG_RESPONSE', "Response:\n%s"), $result), 'sony');
 
      }
      curl_close($ch);     
